@@ -68,7 +68,10 @@ export default function Home() {
     return () => ctx.revert();
   }, []);
 
-  const [lead, ...rest] = equipment;
+  // Show Water coolers and Window air conditioners side by side, then the rest.
+  const windowAc = equipment.find((e) => e.id === 'window-ac');
+  const others = equipment.filter((e) => e.id !== 'water-coolers' && e.id !== 'window-ac');
+  const products = [equipment.find((e) => e.id === 'water-coolers'), windowAc, ...others].filter(Boolean);
   return <div className="home-page">
     <section className="hero hero--editorial" ref={heroRef}>
       <div className="hero-ghost" aria-hidden="true">ALFA</div>
@@ -113,33 +116,15 @@ export default function Home() {
       <div className="section-rail"><span>01 / EQUIPMENT</span></div>
       <SectionHeader eyebrow="What we deal in" title="Purpose-built cooling for everyday business and life." lead="From a household water cooler to a commercial ice machine, we sell, install and service the equipment we know best." />
       <div className="bento bento--showcase">
-        <Reveal as="article" className="tile tile--lead product-flip-card" aria-label={`${lead.title}: hover for product details`}>
+        {products.map((item,i)=><Reveal as="article" className="tile product-flip-card" delay={(i%4)*75} key={item.id} aria-label={`${item.title}: hover for product details`}>
           <div className="product-flip-inner">
             <div className="product-card-face product-card-face--front">
-              <span className="tile-index">01 <i /> FEATURED RANGE</span>
-              <div className="tile-art-wrap"><ProductArt name={lead.art}/></div>
-              <h3>{lead.title}</h3>
-            </div>
-            <div className="product-card-face product-card-face--back">
-              <span className="tile-index">01 <i /> FEATURED RANGE</span>
-              <div className="tile-copy">
-                <p className="tile-sector">{lead.sector}</p>
-                <h3>{lead.title}</h3>
-                <p>{lead.short}</p>
-                <Link to={`/services#${lead.id}`} className="text-link">Product details <LuArrowUpRight size={17}/></Link>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-        {rest.map((item,i)=><Reveal as="article" className="tile product-flip-card" delay={(i%4)*75} key={item.id} aria-label={`${item.title}: hover for product details`}>
-          <div className="product-flip-inner">
-            <div className="product-card-face product-card-face--front">
-              <span className="tile-index">{String(i+2).padStart(2,'0')} <i/> {item.sector}</span>
+              <span className="tile-index">{String(i+1).padStart(2,'0')} <i/> {item.sector}</span>
               <div className="tile-art-wrap"><ProductArt name={item.art}/></div>
               <h3>{item.title}</h3>
             </div>
             <div className="product-card-face product-card-face--back">
-              <span className="tile-index">{String(i+2).padStart(2,'0')} <i/> {item.sector}</span>
+              <span className="tile-index">{String(i+1).padStart(2,'0')} <i/> {item.sector}</span>
               <div className="tile-copy">
                 <h3>{item.title}</h3>
                 <p>{item.short}</p>
@@ -152,7 +137,7 @@ export default function Home() {
     </div></section>
 
     <section className="section section--ink experience"><div className="container experience-grid">
-      <Reveal className="experience-num"><span>30<span className="experience-plus">+</span></span><small>years in refrigeration</small><div className="experience-orbit" aria-hidden="true"/></Reveal>
+      <Reveal className="experience-num"><span>30<span className="experience-plus">+</span><i className="experience-orbit" aria-hidden="true"/></span><small>years in refrigeration</small></Reveal>
       <div className="experience-copy"><SectionHeader eyebrow="Experience is the difference" title="Decades of knowing the equipment—and what keeps it working." light/>
         <div className="lessons">{experienceLessons.map((l,i)=><Reveal as="article" className="lesson" delay={i*90} key={l.title}><span className="lesson-index">{String(i+1).padStart(2,'0')}</span><div><h3>{l.title}</h3><p>{l.text}</p></div></Reveal>)}</div>
         <Link to="/about" className="btn btn-ghost-light">Discover Alfa <LuArrowRight size={18}/></Link>

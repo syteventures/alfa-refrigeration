@@ -96,9 +96,6 @@ export default function Contact() {
           <div className="contact-info">
             <Reveal className="contact-primary">
               <h2>Fastest way to reach us</h2>
-              <a className="contact-big" href={business.phoneHref}>
-                <LuPhone size={24} aria-hidden="true" /> <span>{business.phoneDisplay}</span>
-              </a>
               <div className="contact-actions">
                 <a className="btn btn-primary" href={business.phoneHref}>
                   <LuPhone size={18} aria-hidden="true" /> Call now

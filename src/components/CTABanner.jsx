@@ -16,7 +16,7 @@ export default function CTABanner({
             <p>{text}</p>
           </div>
           <div className="cta-actions">
-            <CallButton className="btn btn-light" />
+            <CallButton className="btn btn-light" label="Call now" />
             <WhatsAppButton message={WA_GENERAL} />
             <Link to="/contact" className="btn btn-ghost-light">Send an enquiry</Link>
           </div>

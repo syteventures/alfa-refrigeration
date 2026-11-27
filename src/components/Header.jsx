@@ -103,7 +103,7 @@ export default function Header() {
           </ul>
           <div className="nav-mobile-cta">
             <a className="btn btn-primary btn-block" href={business.phoneHref}>
-              <LuPhone size={18} aria-hidden="true" /> Call {business.phoneDisplay}
+              <LuPhone size={18} aria-hidden="true" /> Call Now
             </a>
             <WhatsAppButton className="btn btn-whatsapp btn-block" message={WA_GENERAL} />
           </div>

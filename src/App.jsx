@@ -4,7 +4,6 @@ import LoadingScreen from './components/LoadingScreen.jsx';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
-import StickyActions from './components/StickyActions.jsx';
 import SectionDotNav from './components/SectionDotNav.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
@@ -30,7 +29,6 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-      <StickyActions />
       <SectionDotNav />
     </>
   );

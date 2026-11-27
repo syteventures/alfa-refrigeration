@@ -502,6 +502,7 @@ export function ShowroomScene({ className = '' }) {
       </g>
       {/* equipment */}
       {item(Visi, 30, 56, 1.5)}
+      <g className="showroom-extra">{item(Cooler, 206, 180, 0.85)}</g>
       {item(Fridge, 300, 120, 1.28)}
       {item(IceMachine, 520, 196, 0.98)}
       {item(Freezer, 232, 322, 1.0)}
