@@ -74,7 +74,6 @@ export default function Home() {
       <div className="hero-ghost" aria-hidden="true">ALFA</div>
       <div className="hero-scene" aria-hidden="true"><ShowroomScene /><div className="hero-scene-fade" /></div>
       <div className="hero-grid-overlay" aria-hidden="true" />
-      <div className="hero-vertical-note" aria-hidden="true"><span>COMMERCIAL / RESIDENTIAL</span><i /><span>PUNE · EXPERIENCE 30+</span></div>
       <div className="container hero-inner">
         <div className="hero-copy">
           <p className="hero-kicker"><span className="status-dot" /> REFRIGERATION & AIR CONDITIONING <b>—</b> PUNE</p>
@@ -85,15 +84,12 @@ export default function Home() {
         </div>
         <aside className="hero-proof"><span className="hero-proof-label">EXPERIENCE THAT SHOWS</span><div className="hero-proof-number">30<span>+</span></div><p>Years dealing with and servicing refrigeration products</p><div className="hero-proof-rule" /><span className="hero-proof-location">NEW NANA PETH · PUNE</span></aside>
       </div>
-      <div className="hero-bottom-bar"><span>01 / ALFA REFRIGERATION</span><span>PRODUCTS <i /> INSTALLATION <i /> SERVICE</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
     </section>
 
     <section className="capability-ribbon" aria-label="Alfa equipment and service range">
       <div className="container">
         <div className="capability-ribbon-shell">
           <div className="ribbon-intro">
-            <span className="ribbon-index">ALFA / 01</span>
-            <p>ONE TEAM. EVERY DEGREE.</p>
             <h2>Cold solutions for the way you work.</h2>
           </div>
           <div className="ribbon-content">
@@ -102,11 +98,6 @@ export default function Home() {
                 <span>WATER COOLERS</span><i /><span>DEEP FREEZERS</span><i /><span>VISI COOLERS</span><i /><span>ICE MACHINES</span><i /><span>COMMERCIAL REFRIGERATION</span><i /><span>WATER DISPENSERS</span><i /><span>ONSITE SERVICE</span><i />
                 <span aria-hidden="true">WATER COOLERS</span><i aria-hidden="true" /><span aria-hidden="true">DEEP FREEZERS</span><i aria-hidden="true" /><span aria-hidden="true">VISI COOLERS</span><i aria-hidden="true" /><span aria-hidden="true">ICE MACHINES</span><i aria-hidden="true" /><span aria-hidden="true">COMMERCIAL REFRIGERATION</span><i aria-hidden="true" /><span aria-hidden="true">WATER DISPENSERS</span><i aria-hidden="true" /><span aria-hidden="true">ONSITE SERVICE</span><i aria-hidden="true" />
               </div>
-            </div>
-            <div className="ribbon-proof">
-              <span><b>30+</b> YEARS OF EXPERIENCE</span>
-              <span><b>BLUE STAR</b> REFRIGERATION SPECIALISATION</span>
-              <span><b>SALES</b> · SETUP · SUPPORT</span>
             </div>
           </div>
         </div>
@@ -119,7 +110,7 @@ export default function Home() {
     </div></section>
 
     <section className="section product-section"><div className="container">
-      <div className="section-rail"><span>01 / EQUIPMENT</span><span>THE RIGHT COLD FOR THE RIGHT SPACE</span></div>
+      <div className="section-rail"><span>01 / EQUIPMENT</span></div>
       <SectionHeader eyebrow="What we deal in" title="Purpose-built cooling for everyday business and life." lead="From a household water cooler to a commercial ice machine, we sell, install and service the equipment we know best." />
       <div className="bento bento--showcase">
         <Reveal as="article" className="tile tile--lead product-flip-card" aria-label={`${lead.title}: hover for product details`}>
@@ -162,15 +153,15 @@ export default function Home() {
 
     <section className="section section--ink experience"><div className="container experience-grid">
       <Reveal className="experience-num"><span>30<span className="experience-plus">+</span></span><small>years in refrigeration</small><div className="experience-orbit" aria-hidden="true"/></Reveal>
-      <div className="experience-copy"><SectionHeader eyebrow="Experience is the difference" title="Decades of knowing the equipment—and what keeps it working." lead="More than thirty years of working with refrigeration products shapes how Alfa advises, supplies and services." light/>
+      <div className="experience-copy"><SectionHeader eyebrow="Experience is the difference" title="Decades of knowing the equipment—and what keeps it working." light/>
         <div className="lessons">{experienceLessons.map((l,i)=><Reveal as="article" className="lesson" delay={i*90} key={l.title}><span className="lesson-index">{String(i+1).padStart(2,'0')}</span><div><h3>{l.title}</h3><p>{l.text}</p></div></Reveal>)}</div>
         <Link to="/about" className="btn btn-ghost-light">Discover Alfa <LuArrowRight size={18}/></Link>
       </div>
     </div></section>
 
     <section className="section customers-section"><div className="container">
-      <div className="section-rail"><span>02 / WHO WE SERVE</span><span>ONE STANDARD OF CARE</span></div>
-      <SectionHeader eyebrow="Who we serve" title="Different spaces. Different demands. The same attention." lead="The right equipment depends on the space, the workload and the people who rely on it."/>
+      <div className="section-rail"><span>02 / WHO WE SERVE</span></div>
+      <SectionHeader eyebrow="Who we serve" title="Different spaces. Different demands. The same attention."/>
       <div className="segments">{segments.map((s,i)=><Reveal as="article" className={`segment segment--${s.id}`} delay={i*100} key={s.id}><div className="segment-topline"><span>0{i+1} / CUSTOMER</span><ServiceIcon name={s.icon} size={22}/></div><h3>{s.title}</h3><p>{s.text}</p><ul>{s.items.map(it=><li key={it}>{it}</li>)}</ul><Link to="/services#customers" className="segment-link">Explore support <LuArrowUpRight size={17}/></Link></Reveal>)}</div>
     </div></section>
 
@@ -185,7 +176,7 @@ export default function Home() {
     </div></section>
 
     <section className="section service-overview"><div className="container">
-      <div className="section-rail"><span>04 / SERVICE & SUPPORT</span><span>FROM SETUP TO AFTERCARE</span></div>
+      <div className="section-rail"><span>04 / SERVICE & SUPPORT</span></div>
       <SectionHeader eyebrow="Service and support" title="The right setup. Experienced servicing. Support beyond the sale."/>
       <div className="svc-row">{serviceGroups.map((s,i)=><Reveal as="article" className="svc" delay={i*90} key={s.id}><span className="svc-count">0{i+1}</span><span className="icon-tile"><ServiceIcon name={s.icon}/></span><h3>{s.title}</h3><p>{s.lead}</p><Link to={`/services#${s.id}`} className="text-link">Learn more <LuArrowRight size={16}/></Link></Reveal>)}</div>
     </div></section>
