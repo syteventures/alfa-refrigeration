@@ -60,7 +60,6 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <p>© {new Date().getFullYear()} Alfa Refrigeration and Air Conditioner. All rights reserved.</p>
-        <p>Blue Star is a trademark of Blue Star Limited. The Blue Star name is used here only to describe the products Alfa deals in.</p>
       </div>
     </footer>
   );

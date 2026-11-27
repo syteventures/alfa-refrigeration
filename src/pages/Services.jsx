@@ -43,7 +43,6 @@ export default function Services() {
               <span className="jump-kicker">ALFA / SERVICES</span>
               <strong>Explore the services</strong>
             </div>
-            <span className="jump-hint">Choose a category to jump straight to the details</span>
           </div>
           <ul>
             {JUMP.map((j, index) => (

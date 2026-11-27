@@ -30,7 +30,6 @@ export default function PageHero({ title, lead, crumb, art, artLabel }) {
         </div>
         <div className="page-hero-detail">
           {lead && <p className="page-lead">{lead}</p>}
-          <div className="page-hero-meta"><span>30+ YEARS OF EXPERIENCE</span><span>SALES · INSTALLATION · SERVICE</span></div>
         </div>
       </div>
       {art && <div className="page-hero-art-wrap">
@@ -39,6 +38,5 @@ export default function PageHero({ title, lead, crumb, art, artLabel }) {
         <span className="page-hero-art-stamp">{PAGE_INDEX[crumb] ?? '00'} <i /> EQUIPMENT / STUDY</span>
       </div>}
     </div>
-    <div className="page-hero-bottom"><span>COMMERCIAL & RESIDENTIAL</span><span>BLUE STAR REFRIGERATION SPECIALISTS</span></div>
   </section>;
 }
