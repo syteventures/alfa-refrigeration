@@ -4992,10 +4992,27 @@ h1, h2 { text-wrap: balance; }
    ===================================================================== */
 @media (max-width: 639px) and (min-height: 561px) {
   /* text block sits a little higher so the top of the "Call Alfa" button
-     peeks in at the bottom edge. More peek: make 116px bigger. */
+     peeks in at the bottom edge. More peek: make 116px (and 100px below,
+     keep them 16px apart) bigger. */
   .home-page .hero.hero--editorial {
-    --art-h: max(90vw, calc((100vh - 37vw - 116px) / .81));
-    --art-h: max(90vw, calc((100svh - 37vw - 116px) / .81));
+    /* the artwork is always drawn at one fixed size (1.943 x screen width,
+       the size you liked), and only its TOP is cropped to fit the screen */
+    --art-full: calc(100vw * 1.943);
+    --art-h: calc(100vh - 37vw - 116px + .194 * var(--art-full));
+    --art-h: calc(100svh - 37vw - 116px + .194 * var(--art-full));
+  }
+  .home-page .hero--editorial .hero-scene { overflow: hidden; }
+  .home-page .hero--editorial .hero-scene svg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: var(--art-full);
+  }
+  /* headline sits 16px under the fridge floor line (same spot as before) */
+  .home-page .hero--editorial h1 {
+    margin-top: calc(100vh - 37vw - 100px - (var(--header-h) + clamp(8px, 1.4vh, 14px) + 5.5vw));
+    margin-top: calc(100svh - 37vw - 100px - (var(--header-h) + clamp(8px, 1.4vh, 14px) + 5.5vw));
   }
   .home-page .hero--editorial .showroom > g:last-of-type,
   .home-page .hero--editorial .showroom > g:nth-last-of-type(3) { display: none; }
