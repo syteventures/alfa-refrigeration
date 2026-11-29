@@ -466,12 +466,29 @@ export default function ProductArt({ name, label, className = '' }) {
 }
 
 // Hero scene: a lit showroom lineup. Decorative composition of the same equipment.
-export function ShowroomScene({ className = '' }) {
-  const item = (Comp, x, y, s) => (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <Comp />
+const BLUESTAR_LOGO = 'https://upload.wikimedia.org/wikipedia/commons/8/8b/Blue_Star_primary_logo.png';
+
+// White plate carrying the Blue Star logo (same logo the Blue Star section uses),
+// drawn in the equipment's own coordinates so it moves/scales with the model.
+function BlueStarBadge({ x, y, w }) {
+  const h = w * 0.27;
+  const pad = w * 0.03;
+  return (
+    <g className="bluestar-badge">
+      <rect x={x} y={y} width={w} height={h} rx={w * 0.03} fill="#fff" stroke="#bcd6e4" strokeWidth=".8" />
+      <image href={BLUESTAR_LOGO} x={x + pad} y={y + pad * 0.6} width={w - pad * 2} height={h - pad * 1.2} preserveAspectRatio="xMidYMid meet" />
     </g>
   );
+}
+
+export function ShowroomScene({ className = '' }) {
+  const item = (Comp, x, y, s, badge) => (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <Comp />
+      {badge && <BlueStarBadge {...badge} />}
+    </g>
+  );
+  const coolerBadge = { x: 84, y: 178, w: 72 };
   return (
     <svg
       className={`showroom ${className}`}
@@ -501,12 +518,12 @@ export function ShowroomScene({ className = '' }) {
         {item(Visi, 40, 438, 1.5)}
       </g>
       {/* equipment */}
-      {item(Visi, 30, 56, 1.5)}
-      <g className="showroom-extra">{item(Cooler, 206, 180, 0.85)}</g>
-      <g className="showroom-fridge">{item(Fridge, 300, 120, 1.28)}</g>
-      <g className="showroom-ice">{item(IceMachine, 520, 196, 0.98)}</g>
-      <g className="showroom-freezer">{item(Freezer, 232, 322, 1.0)}</g>
-      <g className="showroom-cooler-right">{item(Cooler, 470, 330, 0.8)}</g>
+      {item(Visi, 30, 56, 1.5, { x: 98, y: 26.5, w: 76 })}
+      <g className="showroom-extra">{item(Cooler, 206, 180, 0.85, coolerBadge)}</g>
+      <g className="showroom-fridge">{item(Fridge, 300, 120, 1.28, { x: 54, y: 62, w: 60 })}</g>
+      <g className="showroom-ice">{item(IceMachine, 520, 196, 0.98, { x: 66, y: 118, w: 108 })}</g>
+      <g className="showroom-freezer">{item(Freezer, 232, 322, 1.0, { x: 60, y: 196, w: 120 })}</g>
+      <g className="showroom-cooler-right">{item(Cooler, 470, 330, 0.8, coolerBadge)}</g>
       <ellipse cx="360" cy="570" rx="340" ry="26" fill="url(#a-floor)" opacity=".5" />
     </svg>
   );

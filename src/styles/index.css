@@ -5218,3 +5218,75 @@ h1, h2 { text-wrap: balance; }
   .home-page .hero--editorial .showroom-ice,
   .home-page .hero--editorial .showroom-cooler-right { display: none; }
 }
+
+
+/* =====================================================================
+   PHONES: "Call Now" in the navbar + floating WhatsApp button
+   ===================================================================== */
+.header-call-mobile, .wa-fab { display: none; }
+
+@media (max-width: 899px) {
+  .header-call-mobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 42px;
+    margin-left: auto;
+    margin-right: -4px;
+    padding: 0 15px 0 13px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: .88rem;
+    font-weight: 800;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    background: linear-gradient(145deg, #1796c2, #075478);
+    box-shadow: 0 6px 16px rgba(7, 84, 120, .32);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .header-call-mobile:active { transform: scale(.96); }
+  .site-header.menu-visible .header-call-mobile { display: none; }
+  .site-header .header-inner { gap: 10px; }
+
+  .wa-fab {
+    position: fixed;
+    right: 14px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(145deg, #2ee57a, #0fa84f);
+    box-shadow: 0 10px 24px rgba(3, 40, 20, .38), 0 0 0 3px rgba(255, 255, 255, .85);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wa-fab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(46, 229, 122, .7);
+    animation: waFabPulse 2.6s ease-out infinite;
+    pointer-events: none;
+  }
+  .wa-fab:active { transform: scale(.94); }
+  body.menu-open .wa-fab { display: none; }
+}
+@keyframes waFabPulse {
+  0% { transform: scale(1); opacity: .9; }
+  70%, 100% { transform: scale(1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .wa-fab::before { animation: none; opacity: 0; } }
+
+/* the section dots sit on the right edge: keep them clear of the WhatsApp button */
+@media (max-width: 899px) { .section-dot-nav { top: 46%; } }
+
+
+/* Blue Star logo plates on the hero equipment: phones / small tablets only, hidden on PC */
+.showroom .bluestar-badge { display: none; }
+@media (max-width: 899px) {
+  .showroom .bluestar-badge { display: inline; }
+}

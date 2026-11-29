@@ -114,6 +114,10 @@ export default function Header() {
           <WhatsAppButton className="btn btn-whatsapp btn-sm" message={WA_GENERAL} label="WhatsApp" />
         </div>
 
+        <a className="header-call-mobile" href={business.phoneHref} aria-label={`Call Alfa at ${business.phoneDisplay}`}>
+          <LuPhone size={17} aria-hidden="true" /> Call Now
+        </a>
+
         <button
           type="button"
           className="menu-toggle"
