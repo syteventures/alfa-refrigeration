@@ -4980,28 +4980,111 @@ h1, h2 { text-wrap: balance; }
 
 
 /* =====================================================================
-   HOME HERO (PHONES) — SAME LAYOUT ON EVERY PHONE OF SIMILAR WIDTH
-   Before, the hero artwork, headline position and paddings were worked out
-   from the screen HEIGHT (vh / svh), so a tall phone and a short phone of
-   the same width looked different. Everything here now scales from the
-   screen WIDTH only, using the proportions of a 390 x 844 phone (what the
-   hero looked like before), so every phone from ~340px to 639px wide shows
-   the same composition, just scaled. Taller or shorter phones simply show
-   more or less of the page below the hero.
-   - Artwork taller/shorter?  change 1.943 (artwork height = 1.943 x width)
+   HOME HERO (PHONES) — SAME FIRST SCREEN ON EVERY PHONE
+   The first screen is always: artwork (fridge + cooler) filling the top,
+   then the headline, the paragraph, and the top of the "Call Alfa" button
+   peeking in at the bottom edge. The artwork height is worked out from the
+   visible screen height (rules above), so this holds for tall and short
+   phones alike.
+   On shorter phones the artwork gets a bit smaller and more of the
+   showroom becomes visible, so the ice machine and the second water cooler
+   (which would otherwise land on top of the fridge) are hidden.
    ===================================================================== */
 @media (max-width: 639px) and (min-height: 561px) {
+  /* text block sits a little higher so the top of the "Call Alfa" button
+     peeks in at the bottom edge. More peek: make 116px bigger. */
   .home-page .hero.hero--editorial {
-    --art-h: calc(100vw * 1.943);
-    min-height: 0;
+    --art-h: max(90vw, calc((100vh - 37vw - 116px) / .81));
+    --art-h: max(90vw, calc((100svh - 37vw - 116px) / .81));
   }
-  .home-page .hero--editorial .hero-inner {
-    padding-top: calc(var(--header-h) + 3vw);
-    padding-bottom: 8.6vw;
-  }
-  .home-page .hero--editorial h1 {
-    margin-top: calc(var(--art-h) * .81 + 16px - (var(--header-h) + 3vw + 5.5vw));
-  }
-  .home-page .hero--editorial .hero-lead { padding-top: 14px; }
-  .home-page .hero--editorial .hero-actions { margin-top: 12px; }
+  .home-page .hero--editorial .showroom > g:last-of-type,
+  .home-page .hero--editorial .showroom > g:nth-last-of-type(3) { display: none; }
 }
+
+
+/* =====================================================================
+   "THE ALFA DIFFERENCE" CARDS (PHONES)
+   Clean 2 x 2 grid: all four cards the same height, number badge + label
+   on one centred line (whether the label takes 1 or 2 lines), headings
+   and descriptions line up across each row, readable text sizes, and no
+   "stuck" hover lift on touch screens.
+   ===================================================================== */
+@media (max-width: 639px) {
+  .home-page .trust { padding-block: 34px 30px; }
+
+  /* heading: two tidy lines instead of a dash wrapping onto line two */
+  .home-page .trust .trust-kicker {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-bottom: 16px;
+    font-size: .66rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    line-height: 1.3;
+  }
+  .home-page .trust .trust-kicker span { display: block; margin-top: 0; color: #5b7b8f; }
+  .home-page .trust .trust-kicker span i { display: none; }
+
+  .home-page .trust .trust-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 12px;
+  }
+  .home-page .trust .trust-row .trust-card {
+    min-height: 0;
+    padding: 15px 14px 18px;
+    border-radius: 14px;
+  }
+
+  /* number badge + label: always one centred row */
+  .home-page .trust .trust-row .trust-card small {
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    margin: 0 0 14px;
+  }
+  .home-page .trust .trust-row .trust-card small b {
+    width: 26px; height: 26px; flex: 0 0 26px;
+    font-size: .7rem;
+  }
+  .home-page .trust .trust-row .trust-card .trust-label {
+    font-size: .625rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+    line-height: 1.3;
+    color: #46667b;
+  }
+  .home-page .trust .trust-row .trust-card--bluestar .trust-label { color: #c1edfa; }
+
+  /* heading reserves two lines so descriptions start at the same height */
+  .home-page .trust .trust-row .trust-card strong {
+    max-width: none;
+    min-height: 2.2em;
+    font-size: clamp(1.15rem, 5.4vw, 1.4rem);
+    line-height: 1.1;
+  }
+  .home-page .trust .trust-row .trust-card span {
+    max-width: none;
+    margin-top: 8px;
+    font-size: .86rem;
+    line-height: 1.45;
+    color: #46657a;
+  }
+  .home-page .trust .trust-row .trust-card--bluestar span { color: rgba(230, 247, 253, .88); }
+}
+
+/* touch screens: no hover lift that stays "stuck" after a tap */
+@media (hover: none) {
+  .home-page .trust .trust-row .trust-card:hover {
+    transform: none;
+    border-color: #c5dce8;
+    box-shadow: 0 12px 28px rgba(8, 49, 75, .07);
+  }
+  .home-page .trust .trust-row .trust-card--bluestar:hover {
+    border-color: rgba(126, 225, 248, .55);
+    box-shadow: 0 14px 32px rgba(4, 43, 68, .2);
+  }
+}
+

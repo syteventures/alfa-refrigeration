@@ -108,7 +108,7 @@ export default function Home() {
     </section>
 
     <section className="trust" aria-label="Alfa Refrigeration at a glance"><div className="container">
-      <p className="trust-kicker">THE ALFA DIFFERENCE <span>— BUILT ON EXPERIENCE</span></p>
+      <p className="trust-kicker">THE ALFA DIFFERENCE <span><i aria-hidden="true">—</i> BUILT ON EXPERIENCE</span></p>
       <ul className="trust-row">{TRUST.map((t,i)=><li className={`trust-card trust-card--${t.id}`} key={t.id}><small><b>{String(i+1).padStart(2,'0')}</b><em className="trust-label">{t.label}</em></small><strong>{t.k}</strong><span>{t.v}</span></li>)}</ul>
     </div></section>
 
