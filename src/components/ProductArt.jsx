@@ -497,15 +497,15 @@ export function ShowroomScene({ className = '' }) {
       <rect y="420" width="720" height="180" fill="url(#a-floorplane)" />
       <rect y="418" width="720" height="3" fill="#7fd6f5" opacity=".35" />
       {/* floor reflection hints */}
-      <g opacity=".18">
+      <g className="showroom-reflection" opacity=".18">
         {item(Visi, 40, 438, 1.5)}
       </g>
       {/* equipment */}
       {item(Visi, 30, 56, 1.5)}
       <g className="showroom-extra">{item(Cooler, 206, 180, 0.85)}</g>
-      {item(Fridge, 300, 120, 1.28)}
+      <g className="showroom-fridge">{item(Fridge, 300, 120, 1.28)}</g>
       {item(IceMachine, 520, 196, 0.98)}
-      {item(Freezer, 232, 322, 1.0)}
+      <g className="showroom-freezer">{item(Freezer, 232, 322, 1.0)}</g>
       {item(Cooler, 470, 330, 0.8)}
       <ellipse cx="360" cy="570" rx="340" ry="26" fill="url(#a-floor)" opacity=".5" />
     </svg>

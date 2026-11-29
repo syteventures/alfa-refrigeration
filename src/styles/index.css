@@ -4651,3 +4651,322 @@ h1, h2 { text-wrap: balance; }
   border-radius: 50%;
   -webkit-text-fill-color: initial;
 }
+
+
+/* =====================================================================
+   HOME HERO — IDENTICAL ON EVERY PHONE
+   Kept last so it wins over every earlier hero rule.
+
+   What was going wrong:
+   - Hero height was "100svh + 72px" (and a pixel fallback in older
+     browsers), so the call/WhatsApp buttons landed below the fold on
+     most phones.
+   - The headline used a fixed 2.3rem on screens <=379px, the top label
+     used fixed rem sizes (so it wrapped to 2 lines on 360-375px phones),
+     and the lead/buttons used fixed sizes. Result: every phone width
+     looked a little different.
+
+   The fix: the hero is exactly one screen tall (100svh, so browser
+   toolbars don't change it), and every piece of type in it scales with
+   the screen width, so the layout is a proportional copy of the design
+   at any phone size.
+   ===================================================================== */
+@media (max-width: 899px) {
+  .home-page .hero.hero--editorial {
+    display: flex;
+    flex-direction: column;
+    min-height: 640px;                 /* very old browsers */
+    min-height: 100vh;
+    min-height: 100svh;                /* one full screen, toolbar-safe */
+  }
+
+  .home-page .hero--editorial .hero-inner {
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: stretch;
+    padding-inline: clamp(14px, 5.6vw, 42px);
+    padding-top: calc(var(--header-h) + clamp(22px, 5.2vh, 56px));
+    padding-bottom: clamp(28px, 4vh, 40px);     /* leaves the ribbon peeking below */
+    gap: 0;
+  }
+
+  .home-page .hero--editorial .hero-scene { opacity: .72; }
+
+  .home-page .hero--editorial .hero-copy {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Top label: one line, scales with the screen */
+  .home-page .hero--editorial .hero-kicker {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: .9em;
+    margin-bottom: clamp(4px, 1.4vw, 10px);
+    font-size: clamp(.48rem, 2.45vw, .75rem);
+    letter-spacing: .1em;
+  }
+  .home-page .hero--editorial .hero-kicker b { display: inline; }
+
+  /* Headline: size follows the screen width */
+  .home-page .hero--editorial h1 {
+    max-width: none;
+    margin-top: 0;
+    font-size: clamp(2rem, 11.4vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -.02em;
+  }
+  .home-page .hero--editorial .hero-line-wrap { padding-block: .04em .08em; margin-bottom: .02em; }
+  .home-page .hero--editorial .hero-line { white-space: normal; }
+  .home-page .hero--editorial .hero-line--accent { font-size: .94em; }
+
+  /* Lead + buttons sit at the bottom of the screen */
+  .home-page .hero--editorial .hero-lead {
+    max-width: 36ch;
+    margin-top: auto;
+    padding-top: clamp(18px, 3vh, 32px);
+    font-size: clamp(.86rem, 4vw, 1.25rem);
+    line-height: 1.55;
+  }
+  .home-page .hero--editorial .hero-actions {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    margin-top: clamp(14px, 2.6vh, 22px);
+  }
+  .home-page .hero--editorial .hero-actions .btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    justify-content: center;
+    font-size: clamp(.82rem, 3.7vw, 1rem);
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+
+  .home-page .hero-footnote,
+  .home-page .hero-bottom-bar,
+  .home-page .hero-proof { display: none !important; }
+
+  /* Ribbon peeks in at the bottom edge of the first screen */
+  .home-page .capability-ribbon { margin-top: -22px; }
+}
+
+/* Tablets: still one screen, but not absurdly tall */
+@media (min-width: 640px) and (max-width: 899px) {
+  .home-page .hero.hero--editorial { min-height: min(100vh, 900px); min-height: min(100svh, 900px); }
+  .home-page .hero--editorial h1 { font-size: clamp(3.4rem, 9vw, 5rem); }
+  .home-page .hero--editorial .hero-kicker { font-size: .75rem; }
+  .home-page .hero--editorial .hero-lead { font-size: 1.1rem; }
+}
+
+/* Cancel the old fixed sizes for the smallest phones so they follow the same scaling */
+@media (max-width: 379px) {
+  .home-page .hero--editorial h1 { font-size: clamp(2rem, 11.4vw, 5rem); }
+  .home-page .hero--editorial .hero-kicker { flex-wrap: nowrap; gap: .9em; font-size: clamp(.48rem, 2.45vw, .75rem); }
+  .home-page .hero--editorial .hero-kicker b { display: inline; }
+  .home-page .hero--editorial .hero-actions .btn { font-size: clamp(.82rem, 3.7vw, 1rem); padding-inline: 10px; }
+}
+
+/* Short screens (landscape, tiny phones): let the content set the height */
+@media (max-width: 899px) and (max-height: 560px) {
+  .home-page .hero.hero--editorial { min-height: 0; }
+  .home-page .hero--editorial .hero-inner { padding-bottom: 40px; }
+  .home-page .hero--editorial .hero-lead { margin-top: 18px; }
+}
+
+
+/* =====================================================================
+   HOME HERO (PHONES) — CLEARER BACKGROUND
+   The cooler / refrigerator scene was being dimmed by four stacked layers
+   (scene opacity, a dark side-to-side gradient, a second dark fade inside
+   the scene, and a colour filter). Now the scene is shown at full
+   strength and only the areas behind text get a soft darkening, so the
+   equipment stays clearly visible in the middle of the screen.
+   ===================================================================== */
+@media (max-width: 899px) {
+  .home-page .hero--editorial .hero-scene {
+    opacity: .85;
+  }
+  .home-page .hero--editorial .hero-scene svg {
+    filter: brightness(.9) contrast(1.05) saturate(.95);
+  }
+  /* the extra water cooler had a brightness(2) boost that blew out to white */
+  .home-page .hero--editorial .showroom-extra {
+    filter: brightness(1.05) contrast(1.05) saturate(1);
+  }
+  /* second dark fade inside the scene: off */
+  .home-page .hero--editorial .hero-scene-fade {
+    background: none;
+  }
+  /* the only darkening: top (header + headline) and bottom (text + buttons) */
+  .home-page .hero--editorial::before {
+    background:
+      linear-gradient(90deg, rgba(4, 15, 25, .38), rgba(4, 15, 25, 0) 62%),
+      linear-gradient(180deg,
+        rgba(4, 15, 25, .80) 0%,
+        rgba(4, 15, 25, .38) 20%,
+        rgba(4, 15, 25, .14) 36%,
+        rgba(4, 15, 25, .14) 50%,
+        rgba(4, 15, 25, .6) 64%,
+        rgba(4, 15, 25, .90) 100%);
+  }
+  .home-page .hero-grid-overlay { opacity: .08; }
+  .home-page .hero--editorial .hero-ghost { opacity: .6; }
+
+  /* keep text crisp over the brighter scene */
+  .home-page .hero--editorial h1,
+  .home-page .hero--editorial .hero-kicker {
+    text-shadow: 0 2px 14px rgba(2, 10, 18, .65);
+  }
+  .home-page .hero--editorial .hero-lead {
+    color: rgba(240, 249, 253, .92);
+    text-shadow: 0 1px 10px rgba(2, 10, 18, .85);
+  }
+}
+
+
+/* Hero (phones): hide the deep freezer sitting behind the Call / WhatsApp buttons */
+@media (max-width: 899px) {
+  .home-page .hero--editorial .showroom-freezer { display: none; }
+}
+
+
+/* Hero (phones): nudge the white water cooler (blue drop icon) a little lower.
+   Units are SVG units (the scene is 720x600), roughly 1.4px each on a phone. */
+@media (max-width: 899px) {
+  .home-page .hero--editorial .showroom-extra { transform: translateY(30px); }
+}
+
+
+/* Hero (phones): drop the paragraph + buttons lower so the text clears the
+   cooler / fridge artwork behind it. */
+@media (max-width: 899px) {
+  .home-page .hero--editorial .hero-inner { padding-bottom: clamp(14px, 2.2vh, 20px); }
+  .home-page .hero--editorial .hero-lead {
+    max-width: 44ch;                 /* wider, so it wraps to fewer lines */
+    padding-top: 10px;
+  }
+  .home-page .hero--editorial .hero-actions { margin-top: 12px; gap: 8px; }
+  .home-page .hero--editorial .hero-actions .btn { min-height: 46px; }
+  /* cooler: still lower than the original, but a bit higher than before */
+  .home-page .hero--editorial .showroom-extra { transform: translateY(16px); }
+}
+
+
+/* Hero (phones): extend the section below the first screen so the paragraph
+   and buttons sit lower, further from the artwork. Change 90px to taste. */
+@media (max-width: 639px) and (min-height: 561px) {
+  .home-page .hero.hero--editorial {
+    min-height: calc(100vh + 90px);
+    min-height: calc(100svh + 90px);
+  }
+}
+
+
+/* Hero (phones): headline sits right above the paragraph, at the bottom of the
+   section. The small "REFRIGERATION & AIR CONDITIONING — PUNE" label stays at
+   the top. */
+@media (max-width: 899px) {
+  .home-page .hero--editorial h1 { margin-top: auto; }
+  .home-page .hero--editorial .hero-lead { margin-top: 0; padding-top: 14px; }
+}
+
+
+/* =====================================================================
+   HOME HERO (PHONES) — HEADLINE BELOW THE FRIDGE / COOLER
+   The artwork keeps exactly the size and position it has now (pinned to the
+   current hero height). The hero is then extended downwards, and only the
+   text moves with the extension, so the headline starts below the bottom
+   of the fridge.
+   - Want the headline lower/higher?  change the "70px" in min-height below.
+   ===================================================================== */
+@media (max-width: 639px) and (min-height: 561px) {
+  .home-page .hero.hero--editorial {
+    --art-h: calc(100vh + 90px);
+    --art-h: calc(100svh + 90px);               /* = the artwork size you have now */
+    min-height: calc(var(--art-h) * .8 + 100vw + 70px);
+  }
+  .home-page .hero--editorial .hero-scene {
+    inset: 0 0 auto 0;
+    height: var(--art-h);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 86%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 86%, transparent 100%);
+  }
+  /* shade only the top (header + small label); the bottom is handled by the fade above */
+  .home-page .hero--editorial::before {
+    background:
+      linear-gradient(90deg, rgba(4, 15, 25, .30), rgba(4, 15, 25, 0) 62%),
+      linear-gradient(180deg, rgba(4, 15, 25, .80) 0, rgba(4, 15, 25, .38) 170px, rgba(4, 15, 25, .14) 300px, rgba(4, 15, 25, .14) 100%);
+  }
+}
+
+
+/* Hero (phones): hide the faint floor reflection of the cold-drink (visi) cooler */
+@media (max-width: 899px) {
+  .home-page .hero--editorial .showroom-reflection { display: none; }
+}
+
+
+/* Hero (phones): make the stainless fridge on the right the same height as the
+   cold-drink cooler on the left: same top edge, same bottom edge.
+   (Scene units: the illustration is 720 x 600.) */
+@media (max-width: 899px) {
+  .home-page .hero--editorial .showroom-fridge {
+    transform-box: view-box;
+    transform-origin: 0 0;
+    transform: translate(-69.7px, -94.5px) scale(1.199);
+  }
+}
+
+
+/* =====================================================================
+   HOME HERO (PHONES) — HEADLINE STARTS JUST BELOW THE FRIDGES
+   The headline is now placed directly under the bottom of the fridge /
+   cooler artwork (about 16px gap) instead of floating far below it.
+   The hero height now simply follows its content.
+   - Want more/less gap?  change the "16px" below.
+   ===================================================================== */
+@media (max-width: 639px) and (min-height: 561px) {
+  .home-page .hero.hero--editorial { min-height: 0; }
+  .home-page .hero--editorial .hero-inner { padding-bottom: clamp(24px, 4vh, 36px); }
+  .home-page .hero--editorial h1 {
+    margin-top: calc(var(--art-h) * .81 + 16px - (var(--header-h) + clamp(22px, 5.2vh, 56px) + 5.5vw));
+  }
+}
+
+
+/* =====================================================================
+   HOME HERO (PHONES) — HEADLINE VISIBLE ON FIRST SCREEN
+   The fridge / cooler artwork is now sized from the screen height so the
+   headline "Three decades of refrigeration expertise" lands inside the
+   first screen on every phone (the paragraph starts peeking in under it).
+   Bigger artwork:  make "86px" smaller.   Smaller artwork:  make it bigger.
+   ===================================================================== */
+@media (max-width: 639px) and (min-height: 561px) {
+  .home-page .hero.hero--editorial {
+    --art-h: max(90vw, calc((100vh - 37vw - 86px) / .81));
+    --art-h: max(90vw, calc((100svh - 37vw - 86px) / .81));
+  }
+}
+
+
+/* Hero (phones): lift the "REFRIGERATION & AIR CONDITIONING — PUNE" label up,
+   right under the header, so it sits clear of the cooler artwork.
+   The headline position is recalculated with the same value, so it stays put.
+   - Want it even higher/lower?  change the clamp(8px, 1.4vh, 14px) below
+     (and the matching clamp inside the h1 margin-top). */
+@media (max-width: 639px) and (min-height: 561px) {
+  .home-page .hero--editorial .hero-inner {
+    padding-top: calc(var(--header-h) + clamp(8px, 1.4vh, 14px));
+  }
+  .home-page .hero--editorial h1 {
+    margin-top: calc(var(--art-h) * .81 + 16px - (var(--header-h) + clamp(8px, 1.4vh, 14px) + 5.5vw));
+  }
+}
