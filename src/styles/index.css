@@ -5130,13 +5130,16 @@ h1, h2 { text-wrap: balance; }
    real UI with fixed-size tap targets.
 
    Tuning (design numbers are for a 390px phone):
-   - artwork height ........ --art-h  (1.943 x width)
-   - headline distance ...... --h1-y   (1.615 x width, from top of hero)
+   - artwork height ........ --art-h  (1.62 x width)
+   - headline distance ...... --h1-y   (= 0.81 x --art-h + 4.1vw, from top of hero)
+   The artwork is kept short enough that the whole headline and the first
+   line of the paragraph are visible on a phone with the browser address bar
+   and Android navigation bar showing (about 1.8 x width of visible height).
    ===================================================================== */
 @media (max-width: 639px) {
   .home-page .hero.hero--editorial {
-    --art-h: 194.3vw;
-    --h1-y: 161.5vw;
+    --art-h: 162vw;
+    --h1-y: 135.3vw;
     --kick-h: 5.5vw;
     --kick-gap: 3vw;
     min-height: 0;
