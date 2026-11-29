@@ -5208,3 +5208,13 @@ h1, h2 { text-wrap: balance; }
 
   .home-page .capability-ribbon { margin-top: -5.6vw; }
 }
+
+
+/* Home hero (phones): no top label line, and no extra equipment poking in
+   from the right edge (ice machine + second water cooler). */
+@media (max-width: 639px) {
+  .home-page .hero.hero--editorial { --kick-h: 0px; }
+  .home-page .hero--editorial .hero-kicker { display: none; }
+  .home-page .hero--editorial .showroom-ice,
+  .home-page .hero--editorial .showroom-cooler-right { display: none; }
+}

@@ -504,9 +504,9 @@ export function ShowroomScene({ className = '' }) {
       {item(Visi, 30, 56, 1.5)}
       <g className="showroom-extra">{item(Cooler, 206, 180, 0.85)}</g>
       <g className="showroom-fridge">{item(Fridge, 300, 120, 1.28)}</g>
-      {item(IceMachine, 520, 196, 0.98)}
+      <g className="showroom-ice">{item(IceMachine, 520, 196, 0.98)}</g>
       <g className="showroom-freezer">{item(Freezer, 232, 322, 1.0)}</g>
-      {item(Cooler, 470, 330, 0.8)}
+      <g className="showroom-cooler-right">{item(Cooler, 470, 330, 0.8)}</g>
       <ellipse cx="360" cy="570" rx="340" ry="26" fill="url(#a-floor)" opacity=".5" />
     </svg>
   );
