@@ -5093,3 +5093,21 @@ h1, h2 { text-wrap: balance; }
   }
 }
 
+
+
+/* =====================================================================
+   HOME HERO (PHONES) — SOLID, NON-TRANSLUCENT MODELS
+   The fridge / coolers were being dimmed by several layers: the scene's own
+   opacity, a colour filter, a dark overlay (::before) and a faint grid
+   drawn on top. All of them are switched off, so the models show at full
+   strength (0% see-through). The small label still stays readable thanks
+   to its text-shadow.
+   ===================================================================== */
+@media (max-width: 899px) {
+  .home-page .hero--editorial .hero-scene { opacity: 1; }
+  .home-page .hero--editorial .hero-scene svg { filter: none; }
+  .home-page .hero--editorial .showroom-extra { filter: none; opacity: 1; }
+  .home-page .hero--editorial .hero-scene-fade { background: none; }
+  .home-page .hero--editorial::before { background: none; }
+  .home-page .hero-grid-overlay { display: none; }
+}
