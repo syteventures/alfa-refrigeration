@@ -4980,42 +4980,30 @@ h1, h2 { text-wrap: balance; }
 
 
 /* =====================================================================
-   HOME HERO (PHONES) — SAME FIRST SCREEN ON EVERY PHONE
-   The first screen is always: artwork (fridge + cooler) filling the top,
-   then the headline, the paragraph, and the top of the "Call Alfa" button
-   peeking in at the bottom edge. The artwork height is worked out from the
-   visible screen height (rules above), so this holds for tall and short
-   phones alike.
-   On shorter phones the artwork gets a bit smaller and more of the
-   showroom becomes visible, so the ice machine and the second water cooler
-   (which would otherwise land on top of the fridge) are hidden.
+   HOME HERO (PHONES) — SAME LAYOUT ON EVERY PHONE OF SIMILAR WIDTH
+   Before, the hero artwork, headline position and paddings were worked out
+   from the screen HEIGHT (vh / svh), so a tall phone and a short phone of
+   the same width looked different. Everything here now scales from the
+   screen WIDTH only, using the proportions of a 390 x 844 phone (what the
+   hero looked like before), so every phone from ~340px to 639px wide shows
+   the same composition, just scaled. Taller or shorter phones simply show
+   more or less of the page below the hero.
+   - Artwork taller/shorter?  change 1.943 (artwork height = 1.943 x width)
    ===================================================================== */
 @media (max-width: 639px) and (min-height: 561px) {
-  /* text block sits a little higher so the top of the "Call Alfa" button
-     peeks in at the bottom edge. More peek: make 116px (and 100px below,
-     keep them 16px apart) bigger. */
   .home-page .hero.hero--editorial {
-    /* the artwork is always drawn at one fixed size (1.943 x screen width,
-       the size you liked), and only its TOP is cropped to fit the screen */
-    --art-full: calc(100vw * 1.943);
-    --art-h: calc(100vh - 37vw - 116px + .194 * var(--art-full));
-    --art-h: calc(100svh - 37vw - 116px + .194 * var(--art-full));
+    --art-h: calc(100vw * 1.943);
+    min-height: 0;
   }
-  .home-page .hero--editorial .hero-scene { overflow: hidden; }
-  .home-page .hero--editorial .hero-scene svg {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: var(--art-full);
+  .home-page .hero--editorial .hero-inner {
+    padding-top: calc(var(--header-h) + 3vw);
+    padding-bottom: 8.6vw;
   }
-  /* headline sits 16px under the fridge floor line (same spot as before) */
   .home-page .hero--editorial h1 {
-    margin-top: calc(100vh - 37vw - 100px - (var(--header-h) + clamp(8px, 1.4vh, 14px) + 5.5vw));
-    margin-top: calc(100svh - 37vw - 100px - (var(--header-h) + clamp(8px, 1.4vh, 14px) + 5.5vw));
+    margin-top: calc(var(--art-h) * .81 + 16px - (var(--header-h) + 3vw + 5.5vw));
   }
-  .home-page .hero--editorial .showroom > g:last-of-type,
-  .home-page .hero--editorial .showroom > g:nth-last-of-type(3) { display: none; }
+  .home-page .hero--editorial .hero-lead { padding-top: 14px; }
+  .home-page .hero--editorial .hero-actions { margin-top: 12px; }
 }
 
 
