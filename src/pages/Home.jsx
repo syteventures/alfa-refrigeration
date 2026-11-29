@@ -119,12 +119,12 @@ export default function Home() {
         {products.map((item,i)=><Reveal as="article" className="tile product-flip-card" delay={(i%4)*75} key={item.id} aria-label={`${item.title}: hover for product details`}>
           <div className="product-flip-inner">
             <div className="product-card-face product-card-face--front">
-              <span className="tile-index">{String(i+1).padStart(2,'0')} <i/> {item.sector}</span>
+              <span className="tile-index">{String(i+1).padStart(2,'0')}</span>
               <div className="tile-art-wrap"><ProductArt name={item.art}/></div>
               <h3>{item.title}</h3>
             </div>
             <div className="product-card-face product-card-face--back">
-              <span className="tile-index">{String(i+1).padStart(2,'0')} <i/> {item.sector}</span>
+              <span className="tile-index">{String(i+1).padStart(2,'0')}</span>
               <div className="tile-copy">
                 <h3>{item.title}</h3>
                 <p>{item.short}</p>

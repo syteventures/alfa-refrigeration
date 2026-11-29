@@ -4614,7 +4614,7 @@ h1, h2 { text-wrap: balance; }
   .page-hero .page-hero-grid { display: block; }
 }
 
-@media (max-width: 379px) {
+@media (max-width: 339px) {
   :root { --gutter: 14px; }
   .trust-row { grid-template-columns: 1fr; }
   .bento--showcase { grid-template-columns: 1fr; }
@@ -4767,7 +4767,7 @@ h1, h2 { text-wrap: balance; }
 }
 
 /* Cancel the old fixed sizes for the smallest phones so they follow the same scaling */
-@media (max-width: 379px) {
+@media (max-width: 339px) {
   .home-page .hero--editorial h1 { font-size: clamp(2rem, 11.4vw, 5rem); }
   .home-page .hero--editorial .hero-kicker { flex-wrap: nowrap; gap: .9em; font-size: clamp(.48rem, 2.45vw, .75rem); }
   .home-page .hero--editorial .hero-kicker b { display: inline; }
@@ -4855,8 +4855,8 @@ h1, h2 { text-wrap: balance; }
   }
   .home-page .hero--editorial .hero-actions { margin-top: 12px; gap: 8px; }
   .home-page .hero--editorial .hero-actions .btn { min-height: 46px; }
-  /* cooler: still lower than the original, but a bit higher than before */
-  .home-page .hero--editorial .showroom-extra { transform: translateY(16px); }
+  /* cooler: stands on the same floor line as the fridges (bottoms aligned) */
+  .home-page .hero--editorial .showroom-extra { transform: translateY(64px); }
 }
 
 
@@ -4969,4 +4969,39 @@ h1, h2 { text-wrap: balance; }
   .home-page .hero--editorial h1 {
     margin-top: calc(var(--art-h) * .81 + 16px - (var(--header-h) + clamp(8px, 1.4vh, 14px) + 5.5vw));
   }
+}
+
+
+/* Hero (phones): nudge the "REFRIGERATION & AIR CONDITIONING — PUNE" label a
+   little to the left. Want it further left?  Make -8px bigger (e.g. -12px). */
+@media (max-width: 899px) {
+  .home-page .hero--editorial .hero-kicker { margin-left: -8px; }
+}
+
+
+/* =====================================================================
+   HOME HERO (PHONES) — SAME LAYOUT ON EVERY PHONE OF SIMILAR WIDTH
+   Before, the hero artwork, headline position and paddings were worked out
+   from the screen HEIGHT (vh / svh), so a tall phone and a short phone of
+   the same width looked different. Everything here now scales from the
+   screen WIDTH only, using the proportions of a 390 x 844 phone (what the
+   hero looked like before), so every phone from ~340px to 639px wide shows
+   the same composition, just scaled. Taller or shorter phones simply show
+   more or less of the page below the hero.
+   - Artwork taller/shorter?  change 1.943 (artwork height = 1.943 x width)
+   ===================================================================== */
+@media (max-width: 639px) and (min-height: 561px) {
+  .home-page .hero.hero--editorial {
+    --art-h: calc(100vw * 1.943);
+    min-height: 0;
+  }
+  .home-page .hero--editorial .hero-inner {
+    padding-top: calc(var(--header-h) + 3vw);
+    padding-bottom: 8.6vw;
+  }
+  .home-page .hero--editorial h1 {
+    margin-top: calc(var(--art-h) * .81 + 16px - (var(--header-h) + 3vw + 5.5vw));
+  }
+  .home-page .hero--editorial .hero-lead { padding-top: 14px; }
+  .home-page .hero--editorial .hero-actions { margin-top: 12px; }
 }
