@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { LuPhone, LuClock, LuMapPin } from 'react-icons/lu';
 import Logo from './Logo.jsx';
+import SyteCredit from './SyteCredit.jsx';
 import { business } from '../data/business.js';
 import { equipment } from '../data/services.js';
 
@@ -60,6 +61,7 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <p>© {new Date().getFullYear()} Alfa Refrigeration and Air Conditioner. All rights reserved.</p>
+        <SyteCredit site="alfa" />
       </div>
     </footer>
   );

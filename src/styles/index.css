@@ -5290,3 +5290,7 @@ h1, h2 { text-wrap: balance; }
 @media (max-width: 899px) {
   .showroom .bluestar-badge { display: inline; }
 }
+/* Syte Ventures credit: right of the copyright on wide screens, below it on phones */
+.site-footer .footer-bottom { align-items: center; }
+.site-footer .footer-bottom .syte-credit { justify-self: start; margin-left: -.25em; }
+@media (min-width: 1000px) { .site-footer .footer-bottom .syte-credit { justify-self: end; margin-left: 0; } }
